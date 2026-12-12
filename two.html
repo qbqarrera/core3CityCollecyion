@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>贰</title>
+
+<style>
+body { 
+  margin: 0; 
+  height: 100vh; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+}
+
+pre  { 
+  font: 10px/10px monospace; 
+  margin: 0 
+}
+
+</style>
+
+</head>
+<body>
+<pre id="out"></pre>
+
+
+<script>
+const text = `...Writing these nonsense words is just for a bit of willful joy. Talking about the joy of life, there are only a few kinds: that of humans and beasts, of the cultured and the uncultured, of organs and machines, of humanity and animality, of cruelty and abuse, of rewards and flattery, of the serious and the makeshift, of the elephant and the flea...
+I think of an old friend, Liu Huozi, a Cantonese and a senior in journalism. His wife, Jin Duanlin, was a great expert in cartography. I once had an "Atlas of World War II Progress"—a thick volume with striking colors that shocked the heart and mind, utterly unforgettable; that was her work. Her brother was Jin Zhonghua, a great expert in international affairs. Mapping is a precise scientific discipline that requires comprehensive artistic skill. Think of the technological conditions then—an era where one had to measure the world's land area kilometer by kilometer. At that time, their home was on the third floor of Ferry Street, Jordan Road, Kowloon, Hong Kong. I only remember that glowing, gridded workbench. Mentioning these things is just a struggle to add some rational context. Even if what Duke Yuan of Song wanted was truly a map, there was no need to rush so much, was there? I've lost myself a bit......`.replace(/\s+/g, " ");
+
+// draw the glyph on a hidden canvas
+const c = document.createElement("canvas");
+c.width = c.height = 600;
+const ctx = c.getContext("2d");
+ctx.font = "bold 580px serif";
+ctx.textAlign = "center";
+ctx.textBaseline = "middle";
+ctx.fillText("贰", 300, 320);
+const px = ctx.getImageData(0, 0, 600, 600).data;
+
+// build the grid as rows
+const rows = [];
+let i = 0;
+for (let row = 0; row < 60; row++) {
+  let line = "";
+  for (let col = 0; col < 100; col++) {
+    const x = col * 6 + 3, y = row * 10 + 5;
+    line += px[(y * 600 + x) * 4 + 3] > 128 ? text[i++ % text.length] : " ";
+  }
+  rows.push(line);
+}
+
+// trim empty margins so the glyph itself is what gets centered
+const filled = rows.filter(l => l.trim());
+const left  = Math.min(...filled.map(l => l.search(/\S/)));
+const right = Math.max(...filled.map(l => l.trimEnd().length));
+document.getElementById("out").textContent =
+  filled.map(l => l.slice(left, right)).join("\n");
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+@import url("https://use.typekit.net/zur0lrf.css");
+
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: black;
+}
+
+.header {
+    margin: 0;
+    justify-self: end;
+    justify-items: right;
+    padding-right: 2em;
+    padding-top: 0.8em;
+    width: 404px;
+    position: relative;
+    z-index: 10;
+    text-align: right;
+}
+
+.header {
+    margin: 0;
+    padding-right: 2em;
+    padding-top: 0.8em;
+    width: 404px;
+    position: relative;
+    z-index: 10;
+    text-align: right;
+}
+
+.hover-text {
+    display: inline-block;   /* hover area is only the word "about" */
+    font-family: "itc-avant-garde-gothic-pro", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: 11px;
+    color: #ffff00;
+}
+
+.hover-text:hover {
+    color: transparent;      /* hides "about" while the text is revealed */
+}
+
+.hover-text:hover::after {
+    content: attr(data-hover);
+    position: absolute;      /* sits over the header without resizing "about" */
+    top: 12.8px;             /* same as the header's 0.8em padding-top */
+    left: 0;
+    right: 32px;             /* same as the header's 2em padding-right */
+    text-align: left;
+    white-space: pre-wrap;
+    font-size: 11px;
+    color: #ffff00;
+    pointer-events: none;    /* revealed text can't keep the hover alive */
+}
+
+#main {
+    margin: 0;
+    padding: 0;
+    position: fixed;
+    top: calc((100vh - 70px) / 2);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: calc(100vh - 70px);
+    object-fit: contain;
+}
+
+#bar {
+    margin: 0;
+    padding: 0;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    height: 70px;
+    display: flex;
+    touch-action: none;
+}
+
+#bar img {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+
+/* TWOS THAT APPEAR IN DIFFERENT FONTS */
+
+.two {
+    position: fixed;
+    color: #ffffff;
+    pointer-events: none;
+}
+
+
+/* THE CHARACTERS THAT RANDOMIZE */
+
+.shape {
+    position: fixed;
+    pointer-events: none;
+}
+

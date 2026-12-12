@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>2</title>
+<style>
+  body { margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center }
+  #out { position: relative }
+  #out img { position: absolute; object-fit: cover }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+const CELL = 20, SIZE = 600, N = SIZE / CELL;
+
+// 1. fetch image URLs
+async function getImages() {
+  const api = "https://commons.wikimedia.org/w/api.php?action=query&generator=search"
+    + "&gsrsearch=2&gsrnamespace=6&gsrlimit=50&prop=imageinfo&iiprop=url&iiurlwidth=100"
+    + "&format=json&origin=*";
+  const data = await (await fetch(api)).json();
+  return Object.values(data.query.pages)
+    .map(p => p.imageinfo[0].thumburl)
+    .filter(u => /\.(jpe?g|png)$/i.test(u));
+}
+
+// 2. draw the "2" on a hidden canvas
+const c = document.createElement("canvas");
+c.width = c.height = SIZE;
+const ctx = c.getContext("2d");
+ctx.font = "bold 560px sans-serif";
+ctx.textAlign = "center";
+ctx.textBaseline = "middle";
+ctx.fillText("2", SIZE / 2, SIZE / 2 + 20);
+const px = ctx.getImageData(0, 0, SIZE, SIZE).data;
+
+// 3. find filled cells
+const cells = [];
+for (let row = 0; row < N; row++)
+  for (let col = 0; col < N; col++) {
+    const x = col * CELL + CELL / 2, y = row * CELL + CELL / 2;
+    if (px[(y * SIZE + x) * 4 + 3] > 128) cells.push({ row, col });
+  }
+
+// 4. trim to the glyph's bounding box so it's centered
+const minC = Math.min(...cells.map(c => c.col)), maxC = Math.max(...cells.map(c => c.col));
+const minR = Math.min(...cells.map(c => c.row)), maxR = Math.max(...cells.map(c => c.row));
+const out = document.getElementById("out");
+out.style.width  = (maxC - minC + 1) * CELL + "px";
+out.style.height = (maxR - minR + 1) * CELL + "px";
+
+// 5. fill cells with images
+getImages().then(urls => {
+  cells.forEach((cell, i) => {
+    const img = new Image();
+    img.src = urls[i % urls.length];
+    img.draggable = false;
+    img.style.width = img.style.height = CELL + "px";
+    img.style.left = (cell.col - minC) * CELL + "px";
+    img.style.top  = (cell.row - minR) * CELL + "px";
+    out.append(img);
+  });
+});
+</script>
+</body>
+</html>
